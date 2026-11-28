@@ -25,7 +25,7 @@ PARENT_CLASSES = frozenset(
         "https://knuckles-team.github.io/ontology/core#BusinessService",
         "https://knuckles-team.github.io/ontology/core#ChangeRequest",
         "https://knuckles-team.github.io/ontology/core#ConfigurationItem",
-        "https://knuckles-team.github.io/ontology/core#Server",
+        "https://knuckles-team.github.io/ontology/core#Machine",
         "https://knuckles-team.github.io/ontology/core#TRMPhase",
         "https://knuckles-team.github.io/ontology/core#TRMStandard",
         "https://knuckles-team.github.io/ontology/core#AssetInstance",
