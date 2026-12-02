@@ -488,6 +488,7 @@ class ServiceNowApiBase:
             raise MissingParameterError
 
         self._session = requests.Session()
+        self._session.timeout = 30  # type: ignore[attr-defined]
         hooks = getattr(self._session, "hooks", None)
         if isinstance(hooks, dict):
             hooks.setdefault("response", []).append(_reject_html_reply)
