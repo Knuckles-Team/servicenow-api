@@ -25,7 +25,7 @@ PARENT_CLASSES = frozenset(
         "https://knuckles-team.github.io/ontology/core#BusinessService",
         "https://knuckles-team.github.io/ontology/core#ChangeRequest",
         "https://knuckles-team.github.io/ontology/core#ConfigurationItem",
-        "https://knuckles-team.github.io/ontology/core#Server",
+        "https://knuckles-team.github.io/ontology/core#Machine",
         "https://knuckles-team.github.io/ontology/core#TRMPhase",
         "https://knuckles-team.github.io/ontology/core#TRMStandard",
         "https://knuckles-team.github.io/ontology/core#AssetInstance",
@@ -106,6 +106,8 @@ def _orphans(triples: list[tuple[str, str, str]]) -> set[str]:
 
 
 @pytest.mark.parametrize("path", ONTOLOGIES, ids=lambda p: p.name)
+@pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R012")
+@pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R012.3")
 def test_ontology_joins_the_parent_graph(path: Path) -> None:
     triples = _triples(path.read_text(encoding="utf-8"))
     declared = {s for s, p, o in triples if p == RDF_TYPE and o == OWL + "Class"}

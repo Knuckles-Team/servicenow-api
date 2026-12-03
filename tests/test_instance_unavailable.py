@@ -21,6 +21,7 @@ def _reply(body, content_type, url, status=200):
 API = "https://x.service-now.com/api/now/table/incident?sysparm_limit=1"
 
 
+@pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R009")
 def test_html_api_reply_names_the_hibernating_instance():
     with pytest.raises(ServiceNowInstanceUnavailableError, match="hibernating"):
         _reject_html_reply(_reply(HIBERNATING, "text/html", API))

@@ -15,7 +15,7 @@ pytestmark = pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R006")
 PACKAGE = Path(servicenow_api.__file__).parent
 TTL = (PACKAGE / "ontology" / "servicenow.ttl").read_text("utf-8")
 # Concepts the medulla ontology and other packs own: referenced, never declared here.
-SHARED = ("Server", "Application", "BusinessService", "Change")
+SHARED = ("Server", "Machine", "Application", "BusinessService", "Change")
 
 
 def _block(name: str) -> str:
@@ -32,7 +32,7 @@ def test_shared_concepts_are_not_redeclared(name: str) -> None:
 @pytest.mark.parametrize(
     ("name", "shared"),
     (
-        ("CmdbServer", "Server"),
+        ("CmdbServer", "Machine"),
         ("CmdbApplication", "Application"),
         ("CmdbBusinessService", "BusinessService"),
     ),

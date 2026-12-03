@@ -82,9 +82,9 @@
 # subtypes below add the system-specific configuration-item parentage.
 
 :CmdbServer a owl:Class ;
-    rdfs:subClassOf core:ConfigurationItem, core:Server ;
+    rdfs:subClassOf core:ConfigurationItem, core:Machine ;
     rdfs:label "CMDB Server" ;
-    rdfs:comment "A physical or virtual server CI (ServiceNow cmdb_ci_server)." .
+    rdfs:comment "A physical or virtual server CI (ServiceNow cmdb_ci_server), a machine of the core ontology." .
 
 :CmdbApplication a owl:Class ;
     rdfs:subClassOf core:ConfigurationItem, core:Application ;

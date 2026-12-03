@@ -28,6 +28,7 @@ def test_no_served_tool_routes_an_action_string(served_tools):
     assert routed == []
 
 
+@pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R010")
 def test_prompts_and_access_contracts_name_served_tools(served_tools):
     served = {t.name for t in served_tools}
     named: set[str] = set()
