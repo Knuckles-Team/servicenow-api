@@ -20,7 +20,7 @@ from servicenow_api.api_client import (
     find_subflow_sys_id,
     get_reachable_subgraph,
     graph_to_mermaid_multi,
-    sanitize_mermaid_label,
+    quote_mermaid_label,
 )
 from servicenow_api.servicenow_models import (
     FlowEdge,
@@ -105,10 +105,10 @@ def test_api_helpers_coverage():
     assert determine_node_type({"name": "Call subflow"}, dec_subflow) == "subflow_call"
     assert determine_node_type({"name": "Standard Action"}, []) == "action"
 
-    # 5. sanitize_mermaid_label
-    assert sanitize_mermaid_label("") == ""
+    # 5. quote_mermaid_label
+    assert quote_mermaid_label("") == ""
     assert (
-        sanitize_mermaid_label('Hello "World"\nNew Line')
+        quote_mermaid_label('Hello "World"\nNew Line')
         == "\"Hello 'World' New Line\""
     )
 

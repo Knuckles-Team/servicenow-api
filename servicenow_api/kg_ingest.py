@@ -12,7 +12,9 @@ dependencies, rejected records, and conflicts propagate as ``IngestError``.
 from __future__ import annotations
 
 import hashlib
+import hashlib
 import logging
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.connector_identity import connector_name
@@ -20,7 +22,7 @@ from scion_sdk.ingest import (
     ChangeSet,
     Document,
     Entity,
-    IngestBinding,
+    ContractSource,
     IngestError,
     KnowledgeIngest,
     MediaAsset,
@@ -32,7 +34,14 @@ logger = logging.getLogger("servicenow_api.kg")
 
 _SOURCE = connector_name("servicenow_api")
 _DOMAIN = "servicenow"
-_BINDING = IngestBinding(connector="servicenow-mcp", stream=_DOMAIN)
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
+_BINDING = CONTRACT.bind("servicenow-mcp", _DOMAIN)
 
 
 def _to_entity(record: dict[str, Any]) -> Entity:

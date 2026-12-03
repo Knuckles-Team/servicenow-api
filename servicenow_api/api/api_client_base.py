@@ -162,7 +162,7 @@ def determine_node_type(action: dict[str, Any], decoded: list[dict[str, Any]]) -
     return "action"
 
 
-def sanitize_mermaid_label(label: str) -> str:
+def quote_mermaid_label(label: str) -> str:
     """Sanitize and quote labels for Mermaid syntax."""
     if not label:
         return ""
@@ -303,7 +303,7 @@ def _mermaid_root_group_lines(
     flow_name = meta.get("name", root_id)
     lines = [f'    subgraph "{flow_name} ({root_id})"']
     for node in root_nodes:
-        label = sanitize_mermaid_label(node.label)
+        label = quote_mermaid_label(node.label)
         lines.append(f"        {node.id}{_mermaid_node_shape(node, label)}")
     lines.append("    end")
     return lines
@@ -316,7 +316,7 @@ def _mermaid_ungrouped_node_lines(
     for node in graph.nodes:
         if any(node.id.startswith(f"root_{rid[:8]}_") for rid in root_sys_ids):
             continue
-        label = sanitize_mermaid_label(node.label)
+        label = quote_mermaid_label(node.label)
         lines.append(f"    {node.id}{_mermaid_node_shape(node, label)}")
     return lines
 

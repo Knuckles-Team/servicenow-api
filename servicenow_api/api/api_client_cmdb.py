@@ -142,7 +142,7 @@ def determine_node_type(action: dict[str, Any], decoded: list[dict[str, Any]]) -
     return "action"
 
 
-def sanitize_mermaid_label(label: str) -> str:
+def quote_mermaid_label(label: str) -> str:
     """Sanitize and quote labels for Mermaid syntax."""
     if not label:
         return ""
@@ -265,7 +265,7 @@ def graph_to_mermaid_multi(
                 node.id.startswith(root_prefix)
                 or node.id == f"root_{root_id[:8]}_trigger_{root_id[:8]}"
             ):
-                label = sanitize_mermaid_label(node.label)
+                label = quote_mermaid_label(node.label)
                 shape_map = {
                     "trigger": f"(({label}))",
                     "decision": f"{{{{{label}}}}}",
@@ -278,7 +278,7 @@ def graph_to_mermaid_multi(
 
     for node in graph.nodes:
         if not any(node.id.startswith(f"root_{rid[:8]}_") for rid in root_sys_ids):
-            label = sanitize_mermaid_label(node.label)
+            label = quote_mermaid_label(node.label)
             shape_map = {
                 "trigger": f"(({label}))",
                 "decision": f"{{{{{label}}}}}",

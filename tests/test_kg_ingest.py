@@ -15,9 +15,10 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from scion_sdk.ingest import IngestError, KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, IngestError, KnowledgeIngest
 
 from servicenow_api.kg_ingest import (
+    CONTRACT,
     ingest_attachment,
     ingest_changes,
     ingest_cmdb,
@@ -31,6 +32,9 @@ class _FakeTransport:
     def __init__(self) -> None:
         self.requests: list[Any] = []
         self.blobs: list[bytes] = []
+
+    async def accepted_contract(self, _connector: str) -> AcceptedContract:
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector: str, stream: str):  # noqa: V107
         return SimpleNamespace(
@@ -76,7 +80,7 @@ def _edge_types(request):
 
 
 def _is_type(record, type_name: str) -> bool:
-    return record.mapping_reference.endswith(f"/{type_name}")
+    return record.mapping_reference == f"contract:servicenow-mcp#{type_name}"
 
 
 async def test_ingest_entities_writes_nodes_and_edges(ingest):
