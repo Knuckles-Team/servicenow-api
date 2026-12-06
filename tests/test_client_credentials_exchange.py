@@ -9,6 +9,7 @@ from urllib.parse import parse_qs
 import pytest
 import requests
 from requests.sessions import Session
+from scion_sdk.exceptions import AuthError
 
 from servicenow_api.api_client import Api
 from servicenow_api.auth import get_client
@@ -254,18 +255,24 @@ def test_direct_incomplete_grant_does_not_fallback(transport, missing):
 
 
 @pytest.mark.parametrize("oauth", [False, True])
-def test_config_default_password_and_basic_unchanged(transport, config, oauth):
+def test_config_default_grant_selection(transport, config, oauth):
+    # The OAuth grant preference (CONN-SERVICENOW-API-CONNECTOR-IDENTITY-R002)
+    # changes the unset-grant default: with client credentials the preferred
+    # client_credentials grant is selected automatically; username/password
+    # without an explicit grant is refused (the password grant is a long-lived
+    # credential and needs an explicit choice).
     config.pop("SERVICENOW_GRANT_TYPE")
     if not oauth:
         config.pop("SERVICENOW_CLIENT_ID")
         config.pop("SERVICENOW_CLIENT_SECRET")
-    api = get_client(tls_profile=MagicMock())
     if oauth:
-        assert parse_qs(transport[1].call_args.args[0].body)["grant_type"] == [
-            "password"
-        ]
+        get_client(tls_profile=MagicMock())
+        body = parse_qs(transport[1].call_args.args[0].body)
+        assert body["grant_type"] == ["client_credentials"]
+        assert "username" not in body
     else:
-        assert api.headers["Authorization"].startswith("Basic ")
+        with pytest.raises(AuthError, match="PASSWORD_GRANT_NOT_SELECTED"):
+            get_client(tls_profile=MagicMock())
         transport[1].assert_not_called()
 
 
