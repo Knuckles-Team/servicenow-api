@@ -17,6 +17,7 @@ Filled before landing from the checklist template.
 - [x] Edge cases are listed
 - [x] Scope is bounded and dependencies are named by row ID
 - [x] Assumptions are listed
+- [x] Each added row names its trigger, outcome, refusals, caller chain, shape, dependencies and a bound test
 
 ## Readiness
 
