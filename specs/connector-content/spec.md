@@ -9,6 +9,7 @@ The `servicenow-mcp` server serves its packaged skills, prompts and ontology to 
 ## Delivery mapping
 
 Component: servicenow-api connector
+Part: conn.business.servicenow-api — servicenow-api
 
 Code: ../../servicenow_api/__init__.py
 
