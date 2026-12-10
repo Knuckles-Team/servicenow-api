@@ -8,8 +8,6 @@ from collections import defaultdict
 from datetime import datetime
 from typing import Any
 
-from scion_sdk.exceptions import require_auth  # noqa: F401
-
 from servicenow_api.servicenow_models import (
     FlowGraph,
 )

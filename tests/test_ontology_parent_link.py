@@ -71,7 +71,9 @@ def _triples(text: str) -> list[tuple[str, str, str]]:
         return (
             prefixes[prefix] + local
             if sep and prefix in prefixes
-            else RDF_TYPE if token == "a" else token
+            else RDF_TYPE
+            if token == "a"
+            else token
         )
 
     triples: list[tuple[str, str, str]] = []

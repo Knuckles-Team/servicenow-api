@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from scion_sdk.ingest import load_declaration
 import re
 from pathlib import Path
 
 import pytest
+from scion_sdk.ingest import load_declaration
 
 import servicenow_api
 

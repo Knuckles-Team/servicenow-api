@@ -25,6 +25,6 @@ def test_declares_ingestible_sources() -> None:
     assert source.tools == (f"{prefix}_get_incidents",)
     # The engine admits a record only under the pack mapping of its type.
     assert source.record_type in load_declaration("servicenow_api").schema_mappings
-    method = getattr(ServiceNowApiIncident, "get_incidents")
+    method = ServiceNowApiIncident.get_incidents
     annotations = operation_annotations("get_incidents", operation_verb(method))
     assert annotations.read_only_hint is True

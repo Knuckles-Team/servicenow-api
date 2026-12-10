@@ -3,7 +3,6 @@
 Served live as ``connector://resources``. Regenerate by editing the declarations, not the tools.
 """
 
-# ruff: noqa: E501
 from __future__ import annotations
 
 from typing import Any

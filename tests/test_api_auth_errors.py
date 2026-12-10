@@ -2,8 +2,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 import requests
-from scion_sdk.exceptions import MissingParameterError
 from pydantic import ValidationError
+from scion_sdk.exceptions import MissingParameterError
 
 from servicenow_api.api_client import Api
 

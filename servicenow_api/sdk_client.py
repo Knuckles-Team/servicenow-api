@@ -87,7 +87,7 @@ def _run(
     Path(resolved_dir).mkdir(parents=True, exist_ok=True)
     argv = [SDK_BINARY, subcommand, *args]
     try:
-        proc = subprocess.run(  # nosec B603 - argv built from validated fields, shell=False
+        proc = subprocess.run(  # argv built from validated fields, shell=False
             argv,
             cwd=resolved_dir,
             input=stdin_data,

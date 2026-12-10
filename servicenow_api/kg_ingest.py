@@ -12,7 +12,6 @@ dependencies, rejected records, and conflicts propagate as ``IngestError``.
 from __future__ import annotations
 
 import hashlib
-import hashlib
 import logging
 from pathlib import Path
 from typing import Any
@@ -20,9 +19,9 @@ from typing import Any
 from scion_sdk.connector_identity import connector_name
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Document,
     Entity,
-    ContractSource,
     IngestError,
     KnowledgeIngest,
     MediaAsset,
@@ -118,7 +117,7 @@ def _as_dict(rec: Any) -> dict[str, Any]:
     if hasattr(rec, "model_dump"):
         try:
             return rec.model_dump()
-        except Exception:  # noqa: BLE001
+        except Exception:
             return dict(getattr(rec, "__dict__", {}) or {})
     return rec if isinstance(rec, dict) else {}
 

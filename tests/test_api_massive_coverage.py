@@ -62,7 +62,7 @@ def mock_session():
 def test_api_helpers_coverage():
     # 1. decode_values
     assert decode_values(None) == []
-    assert decode_values(123) == []  # type: ignore
+    assert decode_values(123) == []
     assert decode_values("invalid_b64") == []
 
     # Valid base64 gzip string
@@ -108,8 +108,7 @@ def test_api_helpers_coverage():
     # 5. quote_mermaid_label
     assert quote_mermaid_label("") == ""
     assert (
-        quote_mermaid_label('Hello "World"\nNew Line')
-        == "\"Hello 'World' New Line\""
+        quote_mermaid_label('Hello "World"\nNew Line') == "\"Hello 'World' New Line\""
     )
 
     # 6. get_reachable_subgraph
