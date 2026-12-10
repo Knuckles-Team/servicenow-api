@@ -36,6 +36,27 @@ The checked-in examples use `localhost` for loopback-only development and
 `example.invalid` for replaceable network endpoints. Neither value is a
 production default.
 
+## Authentication and grant rotation
+
+Prefer the short-lived OAuth grants. `SERVICENOW_GRANT_TYPE` selects the path:
+
+- `client_credentials` (preferred): authenticate as the OAuth application with
+  `SERVICENOW_CLIENT_ID` and `SERVICENOW_CLIENT_SECRET`. When the grant is
+  unset and both are configured, this grant is selected automatically.
+- `refresh_token`: exchange a long-lived `SERVICENOW_REFRESH_TOKEN` for a
+  short-lived access token through the governed session. It requires
+  `SERVICENOW_REFRESH_TOKEN` plus the client credentials; a missing refresh
+  token refuses with `REFRESH_TOKEN_REQUIRED`.
+- `password` (legacy): the username/password path. It runs only on an explicit
+  `SERVICENOW_GRANT_TYPE=password` choice and logs a rotation warning once per
+  process. Username or password without an explicit grant refuses with
+  `PASSWORD_GRANT_NOT_SELECTED`, and a grant value outside the three refuses
+  with `UNSUPPORTED_GRANT_TYPE`.
+
+Rotate the password grant on a schedule and move integrations to
+`client_credentials` or `refresh_token` so no long-lived user credential is
+needed at runtime.
+
 ## TLS trust
 
 Certificate verification is required. For a private certificate authority,

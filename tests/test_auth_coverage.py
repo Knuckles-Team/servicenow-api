@@ -70,7 +70,11 @@ def test_auth_oidc_delegation_failure():
 
 def test_auth_basic_auth_success():
     with patch.dict(
-        os.environ, {"SERVICENOW_INSTANCE": "https://dev12345.service-now.com"}
+        os.environ,
+        {
+            "SERVICENOW_INSTANCE": "https://dev12345.service-now.com",
+            "SERVICENOW_GRANT_TYPE": "password",
+        },
     ):
         with patch("servicenow_api.auth._is_delegation_enabled", return_value=False):
             with patch("servicenow_api.auth.Api") as mock_api_cls:
@@ -110,7 +114,11 @@ def test_auth_client_credentials_success():
 
 def test_auth_basic_auth_failure_autherror():
     with patch.dict(
-        os.environ, {"SERVICENOW_INSTANCE": "https://dev12345.service-now.com"}
+        os.environ,
+        {
+            "SERVICENOW_INSTANCE": "https://dev12345.service-now.com",
+            "SERVICENOW_GRANT_TYPE": "password",
+        },
     ):
         with patch("servicenow_api.auth._is_delegation_enabled", return_value=False):
             with patch(
@@ -123,7 +131,11 @@ def test_auth_basic_auth_failure_autherror():
 
 def test_auth_basic_auth_failure_unauthorizederror():
     with patch.dict(
-        os.environ, {"SERVICENOW_INSTANCE": "https://dev12345.service-now.com"}
+        os.environ,
+        {
+            "SERVICENOW_INSTANCE": "https://dev12345.service-now.com",
+            "SERVICENOW_GRANT_TYPE": "password",
+        },
     ):
         with patch("servicenow_api.auth._is_delegation_enabled", return_value=False):
             with patch(

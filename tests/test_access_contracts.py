@@ -43,6 +43,10 @@ def test_competency_contracts_certified(monkeypatch):
     monkeypatch.setenv(
         "SERVICENOW_PASSWORD", "fixture-pass"
     )  # sanitizer:ignore - synthetic fixture
+    # The password grant needs an explicit operator choice (the preferred
+    # short-lived OAuth grants win otherwise); this contract test authenticates
+    # with a username/password fixture, so it selects the grant explicitly.
+    monkeypatch.setenv("SERVICENOW_GRANT_TYPE", "password")
     monkeypatch.setattr(
         MockSession,
         "get",
