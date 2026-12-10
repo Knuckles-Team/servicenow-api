@@ -2,8 +2,6 @@ import sys
 
 import pytest
 
-
-
 if __name__ == "__main__":
     # Allows `python tests/conftest.py` to bootstrap a fresh worktree BEFORE
     # `uv sync`, without importing anything from this repo's own package or

@@ -6,7 +6,6 @@ the connector's surface ontology and checks it against the served tools, prompts
 skills.
 """
 
-# ruff: noqa: E501
 from __future__ import annotations
 
 from scion_sdk.surface_contracts import (

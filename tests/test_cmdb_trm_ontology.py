@@ -43,9 +43,17 @@ NEW_CLASSES = {
 }
 # Classes and properties the core ontology owns: referenced by core IRI, never declared by the pack.
 CORE_CLASSES = frozenset(
-    {"BusinessApplication", "AssignmentGroup", "ChangeRequest", "TRMStandard", "TRMPhase"}
+    {
+        "BusinessApplication",
+        "AssignmentGroup",
+        "ChangeRequest",
+        "TRMStandard",
+        "TRMPhase",
+    }
 )
-CORE_EDGES = frozenset({"usesTechnology", "touches", "hostedOn", "hasPhase", "lifecyclePhase"})
+CORE_EDGES = frozenset(
+    {"usesTechnology", "touches", "hostedOn", "hasPhase", "lifecyclePhase"}
+)
 EDGES = (
     "usesTechnology",
     "touches",
@@ -91,7 +99,11 @@ def test_new_classes_extend_their_parent() -> None:
         if name in CORE_CLASSES:
             assert not any(s == PACK + name for s, _, _ in triples), name
             continue
-        assert (PACK + name, SUBCLASS, KG + parent) in triples or (PACK + name, SUBCLASS, PACK + parent) in triples, name
+        assert (PACK + name, SUBCLASS, KG + parent) in triples or (
+            PACK + name,
+            SUBCLASS,
+            PACK + parent,
+        ) in triples, name
     # No new class is an orphan: each chain ends in a parent-ontology class.
     for name in NEW_CLASSES.keys() - CORE_CLASSES:
         cursor, seen = PACK + name, set()
@@ -111,7 +123,11 @@ def test_edges_connect_declared_classes() -> None:
         declared_here = any(s == PACK + edge for s, _, _ in triples)
         assert declared_here != (edge in CORE_EDGES), edge
     for s, p, o in triples:
-        if s.startswith(PACK) and p.endswith(("#domain", "#range")) and o.startswith((KG, PACK)):
+        if (
+            s.startswith(PACK)
+            and p.endswith(("#domain", "#range"))
+            and o.startswith((KG, PACK))
+        ):
             local = o.removeprefix(KG).removeprefix(PACK)
             assert o in declared or o in PARENT_CLASSES or local in {"Person"}, o
 
@@ -125,7 +141,10 @@ def test_manifest_maps_and_shapes_cover_new_types() -> None:
         assert name in load_declaration("servicenow_api").schema_mappings, name
         if name in CORE_CLASSES:
             continue
-        assert load_declaration("servicenow_api").schema_mappings[name].ontology_class == parent
+        assert (
+            load_declaration("servicenow_api").schema_mappings[name].ontology_class
+            == parent
+        )
     for name in (
         "CIRelationship",
         "AssignmentGroup",
