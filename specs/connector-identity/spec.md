@@ -9,6 +9,7 @@ The engine and arbora list a connector's tools and ingest under its fleet name. 
 ## Delivery mapping
 
 Component: servicenow-api connector
+Part: conn.business.servicenow-api — servicenow-api
 
 Code: ../../servicenow_api/__init__.py
 
