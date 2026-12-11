@@ -28,3 +28,13 @@ Run `uv run pytest tests` and `pre-commit run --all-files` from the repository r
 - `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R012.1`: `tests/test_machine_rollup.py::test_cmdb_server_rolls_up_to_machine` (planned; the owning change adds the test)
 - `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R012.2`: `tests/test_machine_rollup.py::test_roll_up_is_wired_into_the_pack` (planned; the owning change adds the test)
 - `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R012.3`: `tests/test_ontology_parent_link.py::test_ontology_joins_the_parent_graph` (planned; the owning change adds the test)
+
+## Row test entries
+
+- `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R013`: `tests/test_scion_0_16.py::test_the_scion_sdk_0_16_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.16.0,<0.17, reads uv.lock for a resolved 0.16.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
+
+## Failure modes
+
+| Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
+|---|---|---|---|---|---|---|---|---|
+| `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R013` | n/a: the row reads a manifest and a lock, it takes no input | n/a: the dependency set is fixed by pyproject.toml | n/a: resolution is single-threaded at build time | n/a: the manifest and the lock resolve whole or not at all | n/a: reading them is a pure read | n/a: no I/O beyond the local files | n/a: the row holds no credential | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R013` (the bound test fails when a pin leaves the 0.16 line or the lock resolves another line) |
