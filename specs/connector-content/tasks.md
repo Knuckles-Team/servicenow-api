@@ -19,3 +19,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T013 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R012.1 Class rolls up to the machine class.
 - [ ] T014 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R012.2 Wiring.
 - [ ] T015 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R012.3 Hot-path proof: the pack roll-up reaches the core.
+- [x] T016 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R013 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
