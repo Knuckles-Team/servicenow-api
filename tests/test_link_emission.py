@@ -9,7 +9,6 @@ from scion_sdk.links.contracts import declaration_problem
 from tests.link_sync_support import served_edges, sync_records
 
 PACKAGE = "servicenow_api"
-ROW = "CONN-SERVICENOW-API-CONNECTOR-CONTENT-R015"
 CONTROL_FIELD = "u_site_control"
 BASE = {
     ("incidents", "incident-timeline-link", "anchor", "hasLinkKey"),
@@ -46,7 +45,7 @@ def _link_edges(declaration):
     }
 
 
-@pytest.mark.spec(ROW)
+@pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R015")
 def test_the_control_edge_is_declared_only_when_the_operator_sets_the_field(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -61,7 +60,7 @@ def test_the_control_edge_is_declared_only_when_the_operator_sets_the_field(
         control_edges("u_x; drop")
 
 
-@pytest.mark.spec(ROW)
+@pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R015")
 def test_the_four_contracts_are_declared_and_accepted_by_the_sdk(control_field) -> None:
     declaration = load_declaration(PACKAGE)
     assert _link_edges(declaration) == EXPECTED
@@ -76,7 +75,7 @@ def test_the_four_contracts_are_declared_and_accepted_by_the_sdk(control_field) 
                 ), (source.source_id, edge.contract)
 
 
-@pytest.mark.spec(ROW)
+@pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R015")
 async def test_incidents_and_changes_share_the_number_key_nodes() -> None:
     report, _entities, relationships = await sync_records(
         PACKAGE,
@@ -95,7 +94,7 @@ async def test_incidents_and_changes_share_the_number_key_nodes() -> None:
     }
 
 
-@pytest.mark.spec(ROW)
+@pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R015")
 async def test_an_incident_references_the_control_it_evidences(control_field) -> None:
     report, _e, relationships = await sync_records(
         PACKAGE,
@@ -115,7 +114,7 @@ async def test_an_incident_references_the_control_it_evidences(control_field) ->
     ) in {(r.relationship, r.target) for r in relationships}
 
 
-@pytest.mark.spec(ROW)
+@pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R015")
 async def test_a_business_service_anchors_the_service_and_commitment_links() -> None:
     report, entities, relationships = await sync_records(
         PACKAGE,
@@ -130,7 +129,7 @@ async def test_a_business_service_anchors_the_service_and_commitment_links() -> 
     assert {e.node_type for e in entities} >= {"CmdbBusinessService", "LinkKey"}
 
 
-@pytest.mark.spec(ROW)
+@pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R015")
 async def test_an_unusable_value_refuses_its_edge_not_the_run(control_field) -> None:
     report, _e, relationships = await sync_records(
         PACKAGE,
@@ -147,7 +146,7 @@ async def test_an_unusable_value_refuses_its_edge_not_the_run(control_field) -> 
     assert {r.source.id for r in relationships} == {"i3", "i4"}
 
 
-@pytest.mark.spec(ROW)
+@pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R015")
 async def test_the_served_resources_declaration_carries_every_edge(
     control_field,
 ) -> None:
