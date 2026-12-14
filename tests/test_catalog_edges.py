@@ -41,7 +41,8 @@ def test_every_declared_edge_is_an_ontology_property_of_its_record_type() -> Non
                 domain, target = _domain_and_range(edge.relationship)
                 assert domain == source.record_type, edge.relationship
                 assert target == edge.target_type, edge.relationship
-            assert edge.target_type in declaration.schema_mappings
+            if edge.contract is None:
+                assert edge.target_type in declaration.schema_mappings
             seen.add((source.source_id, edge.relationship))
     assert {
         ("incidents", "assignedToGroup"),
@@ -70,7 +71,8 @@ def test_incident_references_become_owner_group_and_ci_edges() -> None:
         "cmdb_ci": {"value": "ci1"},
     }
     edges = {
-        (r.relationship, str(r.target)) for _, r in _edges("inc-1", record, source)
+        (r.relationship, str(r.target))
+        for _, r in _edges("inc-1", record, source, lambda *_refusal: None)
     }
     assert ("assignedToGroup", "AssignmentGroup:g1") in edges
     assert ("assignedTo", "Person:u1") in edges

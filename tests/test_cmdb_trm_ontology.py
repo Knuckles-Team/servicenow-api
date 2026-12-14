@@ -129,7 +129,7 @@ def test_edges_connect_declared_classes() -> None:
             and o.startswith((KG, PACK))
         ):
             local = o.removeprefix(KG).removeprefix(PACK)
-            assert o in declared or o in PARENT_CLASSES or local in {"Person"}, o
+            assert o in declared or o in PARENT_CLASSES or local in {"Person", "LinkKey"}, o
 
 
 @pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R004")

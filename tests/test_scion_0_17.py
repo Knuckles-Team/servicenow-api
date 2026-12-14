@@ -1,4 +1,4 @@
-"""The connector serves the scion-sdk 0.16 line (CONN-SERVICENOW-API-CONNECTOR-CONTENT-R013)."""
+"""The connector serves the scion-sdk 0.17 line (CONN-SERVICENOW-API-CONNECTOR-CONTENT-R013)."""
 
 from __future__ import annotations
 
@@ -24,13 +24,13 @@ def _scion_requirements(manifest: dict) -> list[str]:
 
 # spec: CONN-SERVICENOW-API-CONNECTOR-CONTENT-R013
 @pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R013")
-def test_the_scion_sdk_0_16_line_is_served() -> None:
+def test_the_scion_sdk_0_17_line_is_served() -> None:
     manifest = tomllib.loads((ROOT / "pyproject.toml").read_text())
     requirements = _scion_requirements(manifest)
     assert requirements, "the connector declares no scion-sdk requirement"
     for requirement in requirements:
-        assert ">=0.16.0" in requirement
-        assert "<0.17" in requirement
+        assert ">=0.17.1" in requirement
+        assert "<0.18" in requirement
 
     lock = tomllib.loads((ROOT / "uv.lock").read_text())
     versions = [
@@ -39,7 +39,7 @@ def test_the_scion_sdk_0_16_line_is_served() -> None:
         if package["name"] == "scion-sdk"
     ]
     assert versions, "the lock resolves no scion-sdk"
-    assert all(version.startswith("0.16.") for version in versions)
+    assert all(version.startswith("0.17.") for version in versions)
 
-    # The typed-refusal exception the served refusals ride on ships with 0.16.
+    # The typed-refusal exception the served refusals ride on ships with 0.17.
     assert RefusalError("ACCESS_DENIED", "the served refusal").reason == "ACCESS_DENIED"

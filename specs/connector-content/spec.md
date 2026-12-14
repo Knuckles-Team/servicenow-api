@@ -17,6 +17,35 @@ Code: ../../servicenow_api/__init__.py
 
 Searched `specs/` of `servicenow-api` with `git grep` for the terms of this spec. No other spec of this repository owns the capability, so this spec owns it.
 
+## Cross-connector use cases
+
+### CQ-1 — Which messages and channels belong to an incident or change?
+
+Classes: `Incident` and `ChangeRequest` here, `Channel` from `mattermost-mcp`, `Campaign` from `listmonk-api`.
+
+- Join keys: the incident key `incident:INC...` or `change:CHG...` of the `incident-timeline-link` contract.
+- OWL: `hasLinkKey` on the incident and the reference `timelineOf` on the channel meet at one key node; every range is a declared core class.
+- SHACL: a key node carries one `contract` and one `key`; an incident carries at most one incident key.
+- UQL: match the incident's key node and return the channels and campaigns that reference it.
+
+### CQ-2 — Which service level monitors and commitments sit on a business service?
+
+Classes: `CmdbBusinessService` here, `UptimeMonitor` from the uptime connector, `Contract` from the customer relationship connector.
+
+- Join keys: the service key of the `service-slo-link` and `customer-commitment-link` contracts.
+- OWL: `hasLinkKey` on the business service and the reference edges of the monitors and contracts meet at one key node per contract.
+- SHACL: a service key is lower-case words joined by hyphens.
+- UQL: match the service key node and return monitors and contracts that reference it.
+
+### CQ-3 — Which incidents evidence an assessed control?
+
+Classes: `Incident` here, the compliance assessment from `ciso-assistant-api`.
+
+- Join keys: the control key `control:<framework>:<reference>`.
+- OWL: `evidencesControl` on the incident and `hasLinkKey` on the assessment meet at one key node.
+- SHACL: a control reference has the form framework, colon, reference.
+- UQL: match the assessment's key node and return the incidents that evidence it.
+
 ## User Scenarios & Testing
 
 ### User Story 1 - Default content (Priority: P1)

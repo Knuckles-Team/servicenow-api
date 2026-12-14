@@ -17,6 +17,13 @@
     rdfs:domain core:Incident ;
     rdfs:range core:AssignmentGroup .
 
+:evidencesControl a owl:ObjectProperty ;
+    rdfs:label "evidences control" ;
+    rdfs:comment "Links an Incident to the shared control key node of the control its control reference names (incident.u_control_reference, written as framework:reference)." ;
+    rdfs:subPropertyOf core:evidencesControl ;
+    rdfs:domain core:Incident ;
+    rdfs:range core:LinkKey .
+
 :impactsConfigurationItem a owl:ObjectProperty ;
     rdfs:label "impacts configuration item" ;
     rdfs:comment "Links an Incident to the ConfigurationItem it is raised against (incident.cmdb_ci)." ;
