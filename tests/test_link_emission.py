@@ -10,13 +10,31 @@ from tests.link_sync_support import served_edges, sync_records
 
 PACKAGE = "servicenow_api"
 ROW = "CONN-SERVICENOW-API-CONNECTOR-CONTENT-R015"
-EXPECTED = {
+CONTROL_FIELD = "u_site_control"
+BASE = {
     ("incidents", "incident-timeline-link", "anchor", "hasLinkKey"),
-    ("incidents", "control-evidence-link", "reference", "evidencesControl"),
     ("change-requests", "incident-timeline-link", "anchor", "hasLinkKey"),
     ("business-services", "service-slo-link", "anchor", "hasLinkKey"),
     ("business-services", "customer-commitment-link", "anchor", "hasLinkKey"),
 }
+
+
+CONTROL = ("incidents", "control-evidence-link", "reference", "evidencesControl")
+EXPECTED = BASE | {CONTROL}
+
+
+@pytest.fixture
+def control_field(monkeypatch: pytest.MonkeyPatch):
+    """Declare the incident control field as an operator would, then restore the unset declaration."""
+    import importlib
+
+    from servicenow_api import connector_sources
+
+    monkeypatch.setenv(connector_sources.CONTROL_FIELD_ENV, CONTROL_FIELD)
+    importlib.reload(connector_sources)
+    yield
+    monkeypatch.delenv(connector_sources.CONTROL_FIELD_ENV)
+    importlib.reload(connector_sources)
 
 
 def _link_edges(declaration):
@@ -29,7 +47,22 @@ def _link_edges(declaration):
 
 
 @pytest.mark.spec(ROW)
-def test_the_four_contracts_are_declared_and_accepted_by_the_sdk() -> None:
+def test_the_control_edge_is_declared_only_when_the_operator_sets_the_field(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("SERVICENOW_CONTROL_FIELD", raising=False)
+    assert _link_edges(load_declaration(PACKAGE)) == BASE
+    from servicenow_api.connector_sources import control_edges
+
+    assert control_edges(None) == control_edges("  ") == []
+    (edge,) = control_edges(CONTROL_FIELD)
+    assert edge["target_field"] == CONTROL_FIELD
+    with pytest.raises(ValueError):
+        control_edges("u_x; drop")
+
+
+@pytest.mark.spec(ROW)
+def test_the_four_contracts_are_declared_and_accepted_by_the_sdk(control_field) -> None:
     declaration = load_declaration(PACKAGE)
     assert _link_edges(declaration) == EXPECTED
     for source in declaration.sources:
@@ -63,7 +96,7 @@ async def test_incidents_and_changes_share_the_number_key_nodes() -> None:
 
 
 @pytest.mark.spec(ROW)
-async def test_an_incident_references_the_control_it_evidences() -> None:
+async def test_an_incident_references_the_control_it_evidences(control_field) -> None:
     report, _e, relationships = await sync_records(
         PACKAGE,
         "incidents",
@@ -71,7 +104,7 @@ async def test_an_incident_references_the_control_it_evidences() -> None:
             {
                 "sys_id": "i2",
                 "number": "INC0000002",
-                "u_control_reference": "ISO-27001:A.5.24",
+                CONTROL_FIELD: "ISO-27001:A.5.24",
             }
         ],
     )
@@ -98,12 +131,12 @@ async def test_a_business_service_anchors_the_service_and_commitment_links() -> 
 
 
 @pytest.mark.spec(ROW)
-async def test_an_unusable_value_refuses_its_edge_not_the_run() -> None:
+async def test_an_unusable_value_refuses_its_edge_not_the_run(control_field) -> None:
     report, _e, relationships = await sync_records(
         PACKAGE,
         "incidents",
         [
-            {"sys_id": "i3", "number": "INC0000003", "u_control_reference": "bad"},
+            {"sys_id": "i3", "number": "INC0000003", CONTROL_FIELD: "bad"},
             {"sys_id": "i4", "number": "INC0000004"},
         ],
     )
@@ -115,7 +148,9 @@ async def test_an_unusable_value_refuses_its_edge_not_the_run() -> None:
 
 
 @pytest.mark.spec(ROW)
-async def test_the_served_resources_declaration_carries_every_edge() -> None:
+async def test_the_served_resources_declaration_carries_every_edge(
+    control_field,
+) -> None:
     served = {
         (sid, e.contract, e.role, e.relationship)
         for sid in ("incidents", "change-requests", "business-services")

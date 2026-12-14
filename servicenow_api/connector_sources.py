@@ -5,9 +5,36 @@ Served live as ``connector://resources``. Regenerate by editing the declarations
 
 from __future__ import annotations
 
+import os
+import re
 from typing import Any
 
 from scion_sdk.ingest.live_declaration import source_meta
+
+CONTROL_FIELD_ENV = "SERVICENOW_CONTROL_FIELD"
+_FIELD = re.compile(r"[a-z][a-z0-9_]{0,79}")
+
+
+def control_edges(field: str | None) -> list[dict[str, str]]:
+    """The control evidence edge of an incident, read from the operator's field.
+
+    Which incident field holds the control reference (written ``framework:reference``)
+    is a site fact, so there is no default: unset, no edge is declared.
+    """
+    name = (field or "").strip()
+    if not name:
+        return []
+    if not _FIELD.fullmatch(name):
+        raise ValueError(f"{CONTROL_FIELD_ENV} is not a ServiceNow field name")
+    return [
+        {
+            "relationship": "evidencesControl",
+            "target_field": name,
+            "contract": "control-evidence-link",
+            "role": "reference",
+        }
+    ]
+
 
 SOURCES: tuple[Any, ...] = (
     source_meta(
@@ -168,12 +195,7 @@ SOURCES: tuple[Any, ...] = (
                 "contract": "incident-timeline-link",
                 "role": "anchor",
             },
-            {
-                "relationship": "evidencesControl",
-                "target_field": "u_control_reference",
-                "contract": "control-evidence-link",
-                "role": "reference",
-            },
+            *control_edges(os.environ.get(CONTROL_FIELD_ENV)),
         ],
     ),
     source_meta(
