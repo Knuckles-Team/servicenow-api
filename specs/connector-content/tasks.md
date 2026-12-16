@@ -22,3 +22,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [x] T016 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R013 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
 - [ ] T017 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R014 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [x] T018 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R015 ServiceNow records join the shared link keys.
+- [ ] T019 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R016 Commit the narration source (docs/video/script.json + scene.json) and the scene content digest record.
+- [ ] T020 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R017 Bind the contract test, embed the video by release asset URL in README.md and keep the digest record in step with the sources.

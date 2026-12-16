@@ -161,3 +161,5 @@ The fleet operator and the engine rely on this behaviour of `servicenow-api`: Su
 | FR-007 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R007` | plan.md Production caller chain | T-007 | tests/test_catalog_edges.py::test_every_declared_edge_is_an_ontology_property_of_its_record_type |
 | FR-008 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R008` | plan.md Production caller chain | T-008 | tests/test_access_contracts.py::test_competency_contracts_certified |
 | FR-009 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R011` | [plan.md](plan.md) | T-009 | [test-spec.md](test-spec.md) |
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-SERVICENOW-API-CONNECTOR-CONTENT-R017; it resolves against pipelines' main when its hosting PR merges).
