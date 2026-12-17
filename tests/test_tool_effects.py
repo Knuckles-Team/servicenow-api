@@ -1,4 +1,4 @@
-"""Every hand-written tool states its effect (CONN-SERVICENOW-API-CONNECTOR-CONTENT-R023)."""
+"""Every hand-written tool states its effect (CONN-SERVICENOW-API-CONNECTOR-CONTENT-R028)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 import pytest
 from scion_sdk.mcp.declared_effects import declared_effects
 
-pytestmark = pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R023")
+pytestmark = pytest.mark.spec("CONN-SERVICENOW-API-CONNECTOR-CONTENT-R028")
 
 PACKAGE = "servicenow_api"
 
