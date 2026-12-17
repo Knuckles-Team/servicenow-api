@@ -19,6 +19,6 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T013 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R012.1 Class rolls up to the machine class.
 - [ ] T014 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R012.2 Wiring.
 - [ ] T015 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R012.3 Hot-path proof: the pack roll-up reaches the core.
-- [x] T016 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R013 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
+- [x] T016 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R013 Run on the scion-sdk the connector declares: bind the installed-version test.
 - [ ] T017 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R014 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [x] T018 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R015 ServiceNow records join the shared link keys.
