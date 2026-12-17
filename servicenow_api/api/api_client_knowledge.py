@@ -356,6 +356,16 @@ Unified diagram showing {len(root_sys_ids)} root flows + all recursive subflows 
 from servicenow_api.api.api_client_base import ServiceNowApiBase
 
 
+def _articles(json_response: dict) -> list[Article]:
+    """The articles of a Knowledge Management list reply.
+
+    The API answers ``{"result": {"meta": {...}, "articles": [...]}}``, an object
+    that wraps the list, so the articles are read from ``result.articles``.
+    """
+    result = json_response.get("result", json_response)
+    return [Article.model_validate(item) for item in result.get("articles", [])]
+
+
 class ServiceNowApiKnowledge(ServiceNowApiBase):
     def get_knowledge_articles(self, **kwargs) -> Response:
         """
@@ -396,8 +406,7 @@ class ServiceNowApiKnowledge(ServiceNowApiBase):
             )
             response.raise_for_status()
             json_response = response.json()
-            result_data = json_response.get("result", json_response)
-            parsed_data = [Article.model_validate(item) for item in result_data]
+            parsed_data = _articles(json_response)
             return Response(response=response, result=parsed_data)
         except ValidationError as ve:
             print(
@@ -541,8 +550,7 @@ class ServiceNowApiKnowledge(ServiceNowApiBase):
             )
             response.raise_for_status()
             json_response = response.json()
-            result_data = json_response.get("result", json_response)
-            parsed_data = [Article.model_validate(item) for item in result_data]
+            parsed_data = _articles(json_response)
             return Response(response=response, result=parsed_data)
         except ValidationError as ve:
             print(
@@ -585,8 +593,7 @@ class ServiceNowApiKnowledge(ServiceNowApiBase):
             )
             response.raise_for_status()
             json_response = response.json()
-            result_data = json_response.get("result", json_response)
-            parsed_data = [Article.model_validate(item) for item in result_data]
+            parsed_data = _articles(json_response)
             return Response(response=response, result=parsed_data)
         except ValidationError as ve:
             print(
