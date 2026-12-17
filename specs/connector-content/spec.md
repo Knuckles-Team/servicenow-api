@@ -130,6 +130,12 @@ The fleet operator and the engine rely on this behaviour of `servicenow-api`: Su
 - **FR-007**: Owner, steward and CMDB edges. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R007`.
 - **FR-008**: Declare access contracts for the competency reads of servicenow-api. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R008`.
 - **FR-009**: Pack extends only the core ontology. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R011`.
+- **FR-010**: CMDB specialist agent: model, query and relate configuration items. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R017`.
+- **FR-011**: Incident responder agent: triage, drive and resolve incidents. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R018`.
+- **FR-012**: Change manager agent: plan, review and approve change requests. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R019`.
+- **FR-013**: GRC analyst agent: review knowledge, scans, accounts and business records for governance and risk. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R020`.
+- **FR-014**: Operator agent: operate the whole ServiceNow instance through its typed tools. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R021`.
+- **FR-015**: Platform developer agent: build, deploy and operate applications, records and imports. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R022`.
 
 ## Success Criteria
 
@@ -142,6 +148,12 @@ The fleet operator and the engine rely on this behaviour of `servicenow-api`: Su
 - **SC-007**: `tests/test_catalog_edges.py::test_every_declared_edge_is_an_ontology_property_of_its_record_type` and `::test_incident_references_become_owner_group_and_ci_edges` and `::test_change_and_knowledge_sources_read_their_tables_through_the_table_tool`. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R007`.
 - **SC-008**: Test: `tests/test_access_contracts.py::test_competency_contracts_certified` (L2) runs the connector ontology certification and validates each recording against its contract. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R008`.
 - **SC-009**: No pack term redeclares a core term and no retired IRI base remains. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R011`.
+- **SC-010**: The prompt `cmdb_specialist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R017`.
+- **SC-011**: The prompt `incident_responder` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R018`.
+- **SC-012**: The prompt `servicenow-change-manager` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R019`.
+- **SC-013**: The prompt `servicenow-grc-analyst` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R020`.
+- **SC-014**: The prompt `servicenow-mcp-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R021`.
+- **SC-015**: The prompt `servicenow-platform-developer` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R022`.
 
 ## Assumptions
 
@@ -161,3 +173,9 @@ The fleet operator and the engine rely on this behaviour of `servicenow-api`: Su
 | FR-007 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R007` | plan.md Production caller chain | T-007 | tests/test_catalog_edges.py::test_every_declared_edge_is_an_ontology_property_of_its_record_type |
 | FR-008 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R008` | plan.md Production caller chain | T-008 | tests/test_access_contracts.py::test_competency_contracts_certified |
 | FR-009 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R011` | [plan.md](plan.md) | T-009 | [test-spec.md](test-spec.md) |
+| FR-010 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R017` | [plan.md](plan.md) | T-010 | [test-spec.md](test-spec.md) |
+| FR-011 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R018` | [plan.md](plan.md) | T-011 | [test-spec.md](test-spec.md) |
+| FR-012 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R019` | [plan.md](plan.md) | T-012 | [test-spec.md](test-spec.md) |
+| FR-013 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R020` | [plan.md](plan.md) | T-013 | [test-spec.md](test-spec.md) |
+| FR-014 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R021` | [plan.md](plan.md) | T-014 | [test-spec.md](test-spec.md) |
+| FR-015 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R022` | [plan.md](plan.md) | T-015 | [test-spec.md](test-spec.md) |

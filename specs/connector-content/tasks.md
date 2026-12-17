@@ -23,4 +23,9 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T017 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R014 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [x] T018 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R015 ServiceNow records join the shared link keys.
 - [ ] T019 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R016 A problem manager agent finds recurring incidents and proposes problem records, changing nothing until approved.
-- [ ] T020 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R017 The knowledge article lists read the articles of the result object.
+- [ ] T020 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R017 CMDB specialist agent: model, query and relate configuration items.
+- [ ] T021 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R018 Incident responder agent: triage, drive and resolve incidents.
+- [ ] T022 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R019 Change manager agent: plan, review and approve change requests.
+- [ ] T023 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R020 GRC analyst agent: review knowledge, scans, accounts and business records for governance and risk.
+- [ ] T024 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R021 Operator agent: operate the whole ServiceNow instance through its typed tools.
+- [ ] T025 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R022 Platform developer agent: build, deploy and operate applications, records and imports.

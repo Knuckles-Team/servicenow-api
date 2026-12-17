@@ -211,6 +211,12 @@ None. The constitution check passed.
 - `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R007`: the SDK source ingest runner reads `servicenow_api/connector_sources.py` and calls the named read-only tool; the runner writes the declared `EdgeSpec` edges.
 - `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R008`: arbora `fleet.call` reaches the existing read tool of `servicenow_api/mcp_server.py`, whose result is validated against the `ac:AccessContract` rows declared in `servicenow_api/ontology/access_contracts.ttl`.
 - `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R016`: MCP `prompts/list` reaches `servicenow_api/prompts/servicenow-problem-manager.json`, which `servicenow_api/connector_contracts.py` binds to the problem, incident and knowledge tools through the `problem-manager` role and four existing links.
+- `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R017`: MCP `prompts/list` -> `servicenow_api/prompts/cmdb_specialist.json` served by the SDK from the package.
+- `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R018`: MCP `prompts/list` -> `servicenow_api/prompts/incident_responder.json` served by the SDK from the package.
+- `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R019`: MCP `prompts/list` -> `servicenow_api/prompts/servicenow-change-manager.json` served by the SDK from the package.
+- `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R020`: MCP `prompts/list` -> `servicenow_api/prompts/servicenow-grc-analyst.json` served by the SDK from the package.
+- `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R021`: MCP `prompts/list` -> `servicenow_api/prompts/servicenow-mcp-operator.json` served by the SDK from the package.
+- `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R022`: MCP `prompts/list` -> `servicenow_api/prompts/servicenow-platform-developer.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
