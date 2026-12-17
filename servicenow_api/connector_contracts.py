@@ -3147,7 +3147,7 @@ LINKS: tuple[SurfaceLink, ...] = (
             "servicenow_delete_problem",
             "servicenow_update_problem",
         ),
-        prompts=("servicenow-mcp-operator", "incident_responder"),
+        prompts=("servicenow-mcp-operator", "incident_responder", "servicenow-problem-manager"),
         skills=("servicenow-incident-management",),
     ),
     SurfaceLink(
@@ -3309,7 +3309,7 @@ LINKS: tuple[SurfaceLink, ...] = (
     SurfaceLink(
         "inspect-incidents",
         tools=("servicenow_get_incident", "servicenow_get_incidents"),
-        prompts=("servicenow-mcp-operator", "incident_responder"),
+        prompts=("servicenow-mcp-operator", "incident_responder", "servicenow-problem-manager"),
         skills=("servicenow-incident-management",),
     ),
     SurfaceLink(
@@ -3321,13 +3321,13 @@ LINKS: tuple[SurfaceLink, ...] = (
             "servicenow_get_knowledge_articles",
             "servicenow_get_most_viewed_knowledge_articles",
         ),
-        prompts=("servicenow-mcp-operator", "servicenow-grc-analyst"),
+        prompts=("servicenow-mcp-operator", "servicenow-grc-analyst", "servicenow-problem-manager"),
         skills=("servicenow-knowledge", "servicenow-irm-grc"),
     ),
     SurfaceLink(
         "inspect-problems",
         tools=("servicenow_get_problem", "servicenow_get_problems"),
-        prompts=("servicenow-mcp-operator", "incident_responder"),
+        prompts=("servicenow-mcp-operator", "incident_responder", "servicenow-problem-manager"),
         skills=("servicenow-incident-management",),
     ),
     SurfaceLink(
@@ -3463,6 +3463,16 @@ ROLES: tuple[BusinessRole, ...] = (
             "inspect-problems",
         ),
         description="Triage, resolve and track incidents and problems.",
+    ),
+    BusinessRole(
+        "problem-manager",
+        tasks=(
+            "change-problems",
+            "inspect-incidents",
+            "inspect-knowledge",
+            "inspect-problems",
+        ),
+        description="Find recurring incidents, propose problem records and draft known-error text.",
     ),
     BusinessRole(
         "platform-developer",

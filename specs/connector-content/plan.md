@@ -210,6 +210,7 @@ None. The constitution check passed.
 - `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R006`: the SDK ontology loader reads `servicenow_api/ontology/` when the server builds the `connector` object (`servicenow_api/__init__.py:10`).
 - `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R007`: the SDK source ingest runner reads `servicenow_api/connector_sources.py` and calls the named read-only tool; the runner writes the declared `EdgeSpec` edges.
 - `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R008`: arbora `fleet.call` reaches the existing read tool of `servicenow_api/mcp_server.py`, whose result is validated against the `ac:AccessContract` rows declared in `servicenow_api/ontology/access_contracts.ttl`.
+- `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R016`: MCP `prompts/list` reaches `servicenow_api/prompts/servicenow-problem-manager.json`, which `servicenow_api/connector_contracts.py` binds to the problem, incident and knowledge tools through the `problem-manager` role and four existing links.
 
 ## Cross-repo seams
 
