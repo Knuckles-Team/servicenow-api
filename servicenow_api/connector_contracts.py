@@ -3506,5 +3506,14 @@ ROLES: tuple[BusinessRole, ...] = (
 #: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
 #: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
 EFFECTS = {
+    "servicenow_api_request": "destructive",
+    "servicenow_collect_graph_for_roots": "read",
     "servicenow_ingest_incidents": "write",
+    "servicenow_sdk_auth": "destructive",
+    "servicenow_sdk_build": "destructive",
+    "servicenow_sdk_dependencies": "destructive",
+    "servicenow_sdk_deploy": "destructive",
+    "servicenow_sdk_init": "destructive",
+    "servicenow_sdk_transform": "destructive",
+    "servicenow_workflow_to_mermaid": "write",
 }

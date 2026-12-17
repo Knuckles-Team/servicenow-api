@@ -86,7 +86,14 @@
         "servicenow_update_set_back_out",
         "servicenow_update_set_commit",
         "servicenow_update_set_commit_multiple",
-        "servicenow_app_repo_publish"
+        "servicenow_app_repo_publish",
+        "servicenow_api_request",
+        "servicenow_sdk_auth",
+        "servicenow_sdk_build",
+        "servicenow_sdk_dependencies",
+        "servicenow_sdk_deploy",
+        "servicenow_sdk_init",
+        "servicenow_sdk_transform"
       ],
       "never": [
         "Expose a credential or a secret value.",
