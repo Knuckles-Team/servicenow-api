@@ -57,6 +57,48 @@ Rotate the password grant on a schedule and move integrations to
 `client_credentials` or `refresh_token` so no long-lived user credential is
 needed at runtime.
 
+## Authentication priority and OIDC delegation
+
+`get_client()` picks the first path that applies:
+
+1. **OIDC delegation (RFC 8693 token exchange).** When delegation is enabled,
+   the verified caller token is exchanged for a downstream ServiceNow access
+   token, so the agent acts as the calling user. The exchange is configured by
+   the shared delegation settings: `OIDC_TOKEN_URL`, `OIDC_CLIENT_ID`,
+   `OIDC_CLIENT_SECRET_REF`, `AUDIENCE` (downstream audience, defaults to the
+   ServiceNow instance) and `DELEGATED_SCOPES` (scopes requested, `api` in the
+   example file). A failed exchange raises rather than falling back to a
+   stored credential.
+2. **OAuth grant selection** by `SERVICENOW_GRANT_TYPE`, as described above.
+3. **Basic authentication** with `SERVICENOW_USERNAME` / `SERVICENOW_PASSWORD`.
+
+`SERVICENOW_INSTANCE` is the instance base URL; `SERVICENOW_URL` is an alias and
+is checked first when both are set. Outbound TLS comes from
+`SERVICENOW_TLS_PROFILE` (default `system`); `SERVICENOW_TLS_PROFILE_REF`
+supplies runtime-only trust material by reference, so no machine-specific path
+is stored in configuration.
+
+## Tool surface and per-domain toggles
+
+`MCP_TOOL_MODE` selects what the server registers: `intent` (the default
+intent tools, with the granular set loaded on demand), `condensed` (one
+action-routed `servicenow_<domain>` tool per domain), `verbose` (one named tool
+per API method, tagged `verbose`) or `both`. Filter the registered set with
+`MCP_ENABLED_TOOLS` / `MCP_DISABLED_TOOLS` and `MCP_ENABLED_TAGS` /
+`MCP_DISABLED_TAGS`, for example `MCP_ENABLED_TAGS=verbose`.
+
+Each domain tool also has a `<DOMAIN>TOOL` toggle (for example `INCIDENTSTOOL`,
+`CHANGE_MANAGEMENTTOOL`, `TABLE_APITOOL`, `CMDBTOOL`) that defaults to `True`;
+set it to `false` to leave that domain out.
+
+## ServiceNow SDK working directory
+
+The `servicenow_sdk` tool (toggle `SDKTOOL`) runs the `now-sdk` CLI in the
+directory named by `SDK_WORKDIR`. When unset it uses `servicenow-sdk-workspace`
+under the home directory
+and creates it on first use. Mount a persistent volume and set
+`SDK_WORKDIR` when scaffolded apps must survive a restart.
+
 ## TLS trust
 
 Certificate verification is required. For a private certificate authority,
