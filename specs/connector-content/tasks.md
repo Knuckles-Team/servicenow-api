@@ -30,3 +30,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T024 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R021 Operator agent: operate the whole ServiceNow instance through its typed tools.
 - [ ] T025 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R022 Platform developer agent: build, deploy and operate applications, records and imports.
 - [ ] T026 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R024 The connector declares what it provides to the core.
+- [ ] T027 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R028 Every hand-written tool states its effect: read, write or destructive.
