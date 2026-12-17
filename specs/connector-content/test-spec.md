@@ -13,6 +13,12 @@ Governing spec: [spec.md](spec.md).
 | T-007 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R007` | `tests/test_catalog_edges.py::test_every_declared_edge_is_an_ontology_property_of_its_record_type` | `tests/test_catalog_edges.py::test_every_declared_edge_is_an_ontology_property_of_its_record_type` and `::test_incident_references_become_owner_group_and_ci_edges` and `::test_change_and_knowledge_sources_read_their_tables_through_the_table_tool`. |
 | T-008 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R008` | `tests/test_access_contracts.py::test_competency_contracts_certified` (planned) | Test: `tests/test_access_contracts.py::test_competency_contracts_certified` (L2) runs the connector ontology certification and validates each recording against its contract. |
 | T-009 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R011` | `tests/test_pack_extends_core.py` | No core term is redeclared and no retired IRI base remains. |
+| T-010 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R017` | `tests/test_agent_rows.py` | The prompt `cmdb_specialist` has exactly one row and the row names only tools the prompt holds. |
+| T-011 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R018` | `tests/test_agent_rows.py` | The prompt `incident_responder` has exactly one row and the row names only tools the prompt holds. |
+| T-012 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R019` | `tests/test_agent_rows.py` | The prompt `servicenow-change-manager` has exactly one row and the row names only tools the prompt holds. |
+| T-013 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R020` | `tests/test_agent_rows.py` | The prompt `servicenow-grc-analyst` has exactly one row and the row names only tools the prompt holds. |
+| T-014 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R021` | `tests/test_agent_rows.py` | The prompt `servicenow-mcp-operator` has exactly one row and the row names only tools the prompt holds. |
+| T-015 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R022` | `tests/test_agent_rows.py` | The prompt `servicenow-platform-developer` has exactly one row and the row names only tools the prompt holds. |
 
 ## Negative and boundary cases
 
