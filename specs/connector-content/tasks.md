@@ -23,3 +23,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Tasks run p
 - [ ] T017 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R014 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
 - [x] T018 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R015 ServiceNow records join the shared link keys.
 - [ ] T019 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R016 A problem manager agent finds recurring incidents and proposes problem records, changing nothing until approved.
+- [ ] T020 [US1] CONN-SERVICENOW-API-CONNECTOR-CONTENT-R017 The connector declares what it provides to the core.
