@@ -16,9 +16,6 @@ Governing spec: [spec.md](spec.md).
 | T-010 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R017` | `tests/test_agent_rows.py` | The prompt `cmdb_specialist` has exactly one row and the row names only tools the prompt holds. |
 | T-011 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R018` | `tests/test_agent_rows.py` | The prompt `incident_responder` has exactly one row and the row names only tools the prompt holds. |
 | T-012 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R019` | `tests/test_agent_rows.py` | The prompt `servicenow-change-manager` has exactly one row and the row names only tools the prompt holds. |
-| T-013 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R020` | `tests/test_agent_rows.py` | The prompt `servicenow-grc-analyst` has exactly one row and the row names only tools the prompt holds. |
-| T-014 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R021` | `tests/test_agent_rows.py` | The prompt `servicenow-mcp-operator` has exactly one row and the row names only tools the prompt holds. |
-| T-015 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R022` | `tests/test_agent_rows.py` | The prompt `servicenow-platform-developer` has exactly one row and the row names only tools the prompt holds. |
 | T-016 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R024` | `tests/test_connector_declaration.py::test_the_declaration_names_only_what_the_connector_serves` | Test: every named tool and parameter is served. |
 
 ## Negative and boundary cases

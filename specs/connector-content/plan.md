@@ -214,9 +214,6 @@ None. The constitution check passed.
 - `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R017`: MCP `prompts/list` -> `servicenow_api/prompts/cmdb_specialist.json` served by the SDK from the package.
 - `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R018`: MCP `prompts/list` -> `servicenow_api/prompts/incident_responder.json` served by the SDK from the package.
 - `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R019`: MCP `prompts/list` -> `servicenow_api/prompts/servicenow-change-manager.json` served by the SDK from the package.
-- `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R020`: MCP `prompts/list` -> `servicenow_api/prompts/servicenow-grc-analyst.json` served by the SDK from the package.
-- `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R021`: MCP `prompts/list` -> `servicenow_api/prompts/servicenow-mcp-operator.json` served by the SDK from the package.
-- `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R022`: MCP `prompts/list` -> `servicenow_api/prompts/servicenow-platform-developer.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

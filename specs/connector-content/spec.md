@@ -133,9 +133,6 @@ The fleet operator and the engine rely on this behaviour of `servicenow-api`: Su
 - **FR-010**: CMDB specialist agent: model, query and relate configuration items. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R017`.
 - **FR-011**: Incident responder agent: triage, drive and resolve incidents. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R018`.
 - **FR-012**: Change manager agent: plan, review and approve change requests. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R019`.
-- **FR-013**: GRC analyst agent: review knowledge, scans, accounts and business records for governance and risk. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R020`.
-- **FR-014**: Operator agent: operate the whole ServiceNow instance through its typed tools. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R021`.
-- **FR-015**: Platform developer agent: build, deploy and operate applications, records and imports. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R022`.
 
 ## Success Criteria
 
@@ -151,9 +148,6 @@ The fleet operator and the engine rely on this behaviour of `servicenow-api`: Su
 - **SC-010**: The prompt `cmdb_specialist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R017`.
 - **SC-011**: The prompt `incident_responder` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R018`.
 - **SC-012**: The prompt `servicenow-change-manager` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R019`.
-- **SC-013**: The prompt `servicenow-grc-analyst` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R020`.
-- **SC-014**: The prompt `servicenow-mcp-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R021`.
-- **SC-015**: The prompt `servicenow-platform-developer` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R022`.
 
 ## Assumptions
 
@@ -176,6 +170,3 @@ The fleet operator and the engine rely on this behaviour of `servicenow-api`: Su
 | FR-010 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R017` | [plan.md](plan.md) | T-010 | [test-spec.md](test-spec.md) |
 | FR-011 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R018` | [plan.md](plan.md) | T-011 | [test-spec.md](test-spec.md) |
 | FR-012 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R019` | [plan.md](plan.md) | T-012 | [test-spec.md](test-spec.md) |
-| FR-013 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R020` | [plan.md](plan.md) | T-013 | [test-spec.md](test-spec.md) |
-| FR-014 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R021` | [plan.md](plan.md) | T-014 | [test-spec.md](test-spec.md) |
-| FR-015 | `CONN-SERVICENOW-API-CONNECTOR-CONTENT-R022` | [plan.md](plan.md) | T-015 | [test-spec.md](test-spec.md) |
