@@ -1,16 +1,23 @@
-# servicenow-api
+# ServiceNow
 
-A Python **API + MCP Server + A2A Agent** for ServiceNow — a typed, deterministic
-tool surface over the ServiceNow REST API for the Arbora ecosystem.
+Connects ServiceNow so you can look up incidents and change requests, read configuration items, and open new change requests.
 
-!!! info "Official documentation"
-    This site is the canonical reference for `servicenow-api`, maintained alongside
-    every release.
+**Ask your agent**
 
-[![PyPI](https://img.shields.io/pypi/v/servicenow-api)](https://pypi.org/project/servicenow-api/)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-[![License](https://img.shields.io/pypi/l/servicenow-api)](https://github.com/Knuckles-Team/servicenow-api/blob/main/LICENSE)
-[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/Knuckles-Team/servicenow-api)
+- Which incidents are still open for the payments service?
+- Show me the change requests approved for this weekend.
+- Which servers depend on this database server?
+
+**Use it through Arbora.** Connect your assistant once with `arbora plugin install --harness <your harness>`,
+then ask in plain words, or look for its tools with `find(intent="ServiceNow tools")`. [How to use Arbora](/use/).
+
+**Install it on its own**
+
+```
+pip install servicenow-api
+```
+
+**What needs your approval.** Anything that changes data asks first, for example `create_incident`, `create_change_request`, `delete_change_request`, `create_change_request_task`.
 
 ## Overview
 

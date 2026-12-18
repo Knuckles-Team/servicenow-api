@@ -1,4 +1,7 @@
 # Servicenow Api
+
+[![Pages](https://img.shields.io/badge/pages-knuckles--team.github.io/servicenow--api-blue)](https://knuckles-team.github.io/servicenow-api/) [![Canopy](https://img.shields.io/badge/canopy-servicenow--api-green)](https://knuckles-team.github.io/architecture/#repo=servicenow-api) [![Org](https://img.shields.io/badge/org-knuckles--team-lightgrey)](https://knuckles-team.github.io/)
+
 ## CLI or API | MCP | Agent
 
 ![PyPI - Version](https://img.shields.io/pypi/v/servicenow-api)
