@@ -71,6 +71,7 @@ jobs:
       DOCKER_REPOSITORY: ${{ secrets.DOCKER_REPOSITORY }}
       org_site_app_id: ${{ secrets.org_site_app_id }}
       org_site_app_private_key: ${{ secrets.org_site_app_private_key }}
+      PROHIBITED_IDENTITY_CATALOG: ${{ secrets.PROHIBITED_IDENTITY_CATALOG }}
 
   # The one required status check (reference/ci-standard.md): named in the caller so the
   # ruleset context is exactly `CI required`. Skipped routes pass; failed or cancelled fail.
